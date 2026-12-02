@@ -1,0 +1,60 @@
+/* Work previews and the partners strip (design 1). Used by work.html and the home page.
+   Tokens only, so both themes follow. Data for both lives in the HTML; images in assets/work/. */
+
+/* ---- preview cards: a browser frame around a screenshot of the live site ---- */
+.wk-grid{display:grid;gap:var(--s5);grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.wk-grid--feature{grid-template-columns:1.618fr 1fr}
+.wk-grid--feature>.wk-card:first-child{grid-row:span 2}
+.wk-grid--feature>.wk-card:first-child .wk-shot{flex:1;aspect-ratio:auto;min-height:280px}
+@media (max-width:860px){.wk-grid--feature{grid-template-columns:1fr}.wk-grid--feature>.wk-card:first-child{grid-row:auto}
+  .wk-grid--feature>.wk-card:first-child .wk-shot{flex:none;aspect-ratio:16/10;min-height:0}}
+
+.wk-card{display:flex;flex-direction:column;border:1px solid var(--rule-strong);background:var(--sheet);color:inherit;text-decoration:none;
+  transition:border-color .2s ease,transform .2s ease}
+.wk-card:hover,.wk-card:focus-visible{border-color:var(--ink);transform:translateY(-2px)}
+.wk-card:focus-visible{outline:2px solid var(--blueline);outline-offset:3px}
+
+.wk-bar{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);border-bottom:1px solid var(--rule-strong);
+  font:var(--t-1)/1 var(--f-note);color:var(--graphite)}
+.wk-bar::before{content:"";width:34px;height:8px;flex:none;
+  background:radial-gradient(circle 4px at 4px 4px,var(--rule-strong) 98%,transparent) 0 0/13px 8px repeat-x}
+.wk-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.wk-shot{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--paper)}
+.wk-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s ease}
+.wk-card:hover .wk-shot img,.wk-card:focus-visible .wk-shot img{transform:scale(1.03)}
+.wk-shot--empty{display:grid;place-items:center;font:var(--t-1)/1.4 var(--f-note);color:var(--graphite);
+  background:repeating-linear-gradient(-60deg,transparent 0 12px,var(--rule) 12px 13px)}
+
+.wk-meta{display:grid;gap:var(--s1);padding:var(--s3) var(--s4) var(--s4)}
+.wk-meta .note{color:var(--blueline)}
+.wk-meta strong{font-family:var(--f-display);font-size:var(--t1);line-height:1.2}
+.wk-meta p{margin:0;color:var(--graphite);font-size:var(--t-1);line-height:1.5}
+.wk-go{margin-top:var(--s2);font:var(--t-1)/1 var(--f-note);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.wk-card:hover .wk-go,.wk-card:focus-visible .wk-go{color:var(--blueline)}
+
+.wk-more{margin-top:var(--s5)}
+
+/* ---- partners strip: logo tiles scrolling right to left; pauses on hover; static for reduced motion ---- */
+.partners{padding:var(--s6) 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);overflow:hidden}
+.partners-head{text-align:center;margin-bottom:var(--s5)}
+.partners-head h2{margin:var(--s2) 0 0;font-size:var(--t2)}
+.marquee{--gap:var(--s5);--speed:40s;position:relative;display:flex;gap:var(--gap);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee-track{display:flex;flex:none;gap:var(--gap);min-width:100%;justify-content:space-around;margin:0;padding:0;list-style:none;
+  animation:marquee var(--speed) linear infinite}
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track,.motion-paused .marquee-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(calc(-100% - var(--gap)))}}
+
+.logo-tile{display:block;width:216px;aspect-ratio:12/5;border:1px solid var(--rule-strong);overflow:hidden;
+  filter:grayscale(1) contrast(1.05);opacity:.82;transition:filter .3s ease,opacity .3s ease,border-color .3s ease}
+.logo-tile img{display:block;width:100%;height:100%;object-fit:cover}
+a.logo-tile:hover,a.logo-tile:focus-visible{filter:none;opacity:1;border-color:var(--ink)}
+a.logo-tile:focus-visible{outline:2px solid var(--blueline);outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  .marquee{-webkit-mask-image:none;mask-image:none}
+  .marquee-track{animation:none;flex-wrap:wrap;justify-content:center}
+  .marquee-track[aria-hidden="true"]{display:none}
+}
