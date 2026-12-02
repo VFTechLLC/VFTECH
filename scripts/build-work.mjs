@@ -155,5 +155,10 @@ function save(path, value) {
   else writeFileSync(path, value);
 }
 save('site/work.html', work);
+
+// work.json: the same project list for other sites (kevinvanflandern.com's "Shipping now" panel reads it).
+const feed = PROJECTS.map(({ id, group, featured, name, kind, where, blurb, url, host }) =>
+  ({ id, group, featured: !!featured, name, kind, where, blurb, url, host }));
+save('site/work.json', JSON.stringify({ projects: feed }, null, 2) + '\n');
 save(indexPath, index);
-console.log(check ? 'Work page and home block are current.' : `Wrote site/work.html and the home block (${ready.length} projects).`);
+console.log(check ? 'Work page, home block and work.json are current.' : `Wrote site/work.html, work.json and the home block (${ready.length} projects).`);
