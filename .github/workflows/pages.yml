@@ -1,20 +1,22 @@
 # Publishes the assembled site to the live repo VFAssociates/vftech.io (served by GitHub Pages)
-# after "Site checks" passes on main. site/ (design 1) is the site root; design-2/ to design-10/
-# publish at /design-N/ as noindexed alternates, exactly as scripts/assemble.sh builds them.
+# every time main changes in this code repo, and on demand from the Actions tab.
+# site/ (design 1) is the site root; design-2/ to design-10/ publish at /design-N/ as noindexed
+# alternates, exactly as scripts/assemble.sh builds them.
 # Served at https://vftech.io (custom domain). The live URL is set in SITE_URL and BASE_PATH
 # below, and cname keeps the domain on every deploy.
 #
+# Gate: `npm run check` (syntax, generated files up to date, unit and backend tests) must pass
+# before anything is published. The slower browser checks stay in "Site checks" on pull requests.
+#
 # One-time setup:
 #   1. In VFAssociates/vftech.io: Settings → Deploy keys → add the public key, "Allow write access".
-#   2. In VFAssociates/VFTECH: Settings → Secrets and variables → Actions → secret LIVE_DEPLOY_KEY
+#   2. In VFTechLLC/vftech: Settings → Secrets and variables → Actions → secret LIVE_DEPLOY_KEY
 #      = the matching private key.
 #   3. In VFAssociates/vftech.io: Settings → Pages → Source: "Deploy from a branch", branch main, / (root).
 name: Deploy to live site (vftech.io)
 
 on:
-  workflow_run:
-    workflows: ["Site checks"]
-    types: [completed]
+  push:
     branches: [main]
   workflow_dispatch:
 
@@ -27,17 +29,19 @@ concurrency:
 
 jobs:
   deploy:
-    # Manual runs always deploy; automatic runs only when checks passed on a push to main.
-    if: >
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
         with:
-          # Deploy the exact commit the checks ran against.
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Checks (must pass before publishing)
+        run: npm run check
 
       - name: Assemble the site
         env:
@@ -55,4 +59,4 @@ jobs:
           cname: vftech.io   # keeps the custom domain; without it each deploy deletes CNAME
           user_name: vftech-deploy[bot]
           user_email: vftech-deploy@users.noreply.github.com
-          full_commit_message: "Deploy VFTECH@${{ github.event.workflow_run.head_sha || github.sha }}"
+          full_commit_message: "Deploy VFTECH@${{ github.sha }}"

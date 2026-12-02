@@ -31,7 +31,7 @@ Last updated: 13 Nov 2026.
 
 ## Repo issues to clear first
 
-- **Push-triggered workflows don't run** on this repo (left over from the fork); only manual dispatch works. Fix: open the Actions tab while signed in as an admin and click the banner that enables workflows.
+- **Push-triggered workflows don't run** on this repo (left over from the fork); only manual dispatch works. Fix: open the Actions tab while signed in as an admin and click the banner that enables workflows. As of 2 Dec 2026 all 28 recorded runs were manual (`workflow_dispatch`), including after merges to `main`; both workflows show as active, so also check Settings → Actions → General on the repo and the VFTechLLC org. The deploy workflow now runs on every push to `main` once events fire.
 - **Reduced-motion check (reported earlier):** commit `fa72a1a` forces animations even when the visitor asks for reduced motion, while the test expects them off. The spec requires honouring reduced motion: please make the code respect it rather than changing the test.
 
 ## Phase 1b: plan states across the site

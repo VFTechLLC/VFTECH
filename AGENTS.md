@@ -17,5 +17,6 @@ requirements for every remaining phase. When you finish a step, tick it there an
   calls need a mock there.
 - **Billing safety:** with a Stripe test key, billing works only for `BILLING_TEST_EMAILS`. Keep it that way until phase 5.
 - **Changes go through pull requests**, not straight to `main`.
-- **Deploys:** push-triggered workflows currently don't run; dispatch "Deploy to live site (vftech.io)" by hand (see the
-  roadmap's Repo issues).
+- **Deploys:** merging to `main` runs "Deploy to live site (vftech.io)", which runs `npm run check` and publishes to
+  `VFAssociates/vftech.io`. Never push to the live repo directly. If push events still aren't firing (see the roadmap's
+  Repo issues), dispatch the same workflow by hand.

@@ -50,7 +50,7 @@ flowchart TB
 
 **Adding our own APIs or database later** (Railway or similar): they would slot in at layer 3 and layer 5. The Worker can call another API, and D1 can stay or be replaced by a hosted Postgres.
 
-The Worker also runs a nightly cleanup at 03:17 UTC (expired codes, sessions, rate limits). Source code is in `VFTechLLC/VFTECH`; the **Deploy to live site** Action (run by hand) builds it into GitHub Pages.
+The Worker also runs a nightly cleanup at 03:17 UTC (expired codes, sessions, rate limits). Source code is in `VFTechLLC/VFTECH`; the **Deploy to live site** Action builds it into GitHub Pages on every push to `main` (or by hand from the Actions tab).
 
 ## Site map
 
@@ -112,7 +112,7 @@ The Worker also runs a nightly cleanup at 03:17 UTC (expired codes, sessions, ra
 
 | To change | Go to |
 |---|---|
-| Page text, design | `site/` (or `design-N/`) in this repo. Merge to main, then run the **Deploy to live site** Action by hand. |
+| Page text, design | `site/` (or `design-N/`) in this repo. Merge to main; the **Deploy to live site** Action publishes it automatically. |
 | Form and account logic | `backend/worker.js`, deployed with `npx wrangler deploy --config backend/wrangler.jsonc` |
 | Settings and secrets | Cloudflare → Workers → `vftech-client-services` → Settings → Variables and secrets |
 | Who gets contact emails | Worker variable `CONTACT_TO` (comma-separated) |
