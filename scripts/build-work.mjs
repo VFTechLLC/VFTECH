@@ -30,6 +30,10 @@ const PROJECTS = [
     where: '8-bit valet-stand management',
     blurb: 'Run the valet stand at a Monte Carlo casino: careers, hotels and boss nights. Plain JavaScript and Canvas, installable and playable offline.',
     url: 'https://www.montecarlovalet.com/', host: 'montecarlovalet.com' },
+  { id: 'risucon', group: 'games', name: 'Find Riki! · RisuCon 2026', kind: 'Mobile scavenger-hunt game',
+    where: 'Convention game · Gaithersburg, Maryland',
+    blurb: 'A story-driven scavenger hunt for RisuCon 2026: players follow Riki the squirrel to six spots around the convention, on their phones.',
+    url: 'https://risucon.fun/', host: 'risucon.fun' },
 ];
 
 // The scrolling strip. Order is the scroll order.
