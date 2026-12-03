@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Work · VFTech</title>
-<meta name="description" content="Live sites built by VFTech: Taylor Made Estimates, GG Trading and more. Every client owns what we built.">
+<meta name="description" content="Systems and live sites built by VFTech: an anonymised architecture of a full platform migration, plus Taylor Made Estimates, GG Trading and more. Every client owns what we built.">
 <link rel="canonical" href="https://dogecoin87.github.io/VFTECH/work.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VFTech">
 <meta property="og:title" content="Work · VFTech">
-<meta property="og:description" content="Live sites built by VFTech: Taylor Made Estimates, GG Trading and more. Every client owns what we built.">
+<meta property="og:description" content="Systems and live sites built by VFTech: an anonymised architecture of a full platform migration, plus Taylor Made Estimates, GG Trading and more. Every client owns what we built.">
 <meta property="og:url" content="https://dogecoin87.github.io/VFTECH/work.html">
 <meta property="og:image" content="https://dogecoin87.github.io/VFTECH/social/vftech-card.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="The VFTech home page in design 1: the headline “You should own your own systems.” beside the chrome VF mark on a lit studio stage.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Work · VFTech">
-<meta name="twitter:description" content="Live sites built by VFTech: Taylor Made Estimates, GG Trading and more. Every client owns what we built.">
+<meta name="twitter:description" content="Systems and live sites built by VFTech: an anonymised architecture of a full platform migration, plus Taylor Made Estimates, GG Trading and more. Every client owns what we built.">
 <meta name="twitter:image" content="https://dogecoin87.github.io/VFTECH/social/vftech-card.jpg">
 <script>try{var t=localStorage.getItem('vftech-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="styles.css">
@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="services.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="work.css">
+<link rel="stylesheet" href="systems.css">
 </head>
 <body class="layout-drafting">
 <a class="skip" href="#main">Skip to content</a>
@@ -70,10 +71,82 @@
 
 <main id="main" tabindex="-1">
   <section class="page-head" aria-labelledby="page-title">
+    <div class="wrap page-head-grid">
+      <div>
+        <span class="note">Appendix A · Work</span>
+        <h1 class="page-title" id="page-title">Systems and sites we’ve built, running now.</h1>
+        <p class="page-lede">How the pieces connect, then the live sites themselves. In every case the client owns the code, the accounts and the documentation behind it.</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <span class="note">On this sheet</span>
+        <ul>
+          <li><a href="#systems">Systems we’ve connected</a></li>
+          <li><a href="#sites">Websites</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="sect sys" id="systems" aria-labelledby="systems-title">
+    <div class="wrap sect-grid">
+      <div class="sect-aside">
+        <h2 id="systems-title">Systems we’ve connected</h2>
+        <p class="sect-lede">One recent engagement: a regional remodeling company moved off a vendor’s platform onto systems it owns, rebuilt in under 30 days. The name is removed; the architecture is real.</p>
+      </div>
+      <div>
+        <dl class="ledger sys-stats">
+          <div><dt>Pages migrated</dt><dd class="num">188</dd></div>
+          <div><dt>Service areas</dt><dd class="num">45</dd></div>
+          <div><dt>Services connected</dt><dd class="num">15+</dd></div>
+          <div><dt>Days to rebuild</dt><dd class="num">&lt; 30</dd></div>
+        </dl>
+      </div>
+    </div>
     <div class="wrap">
-      <span class="note">Appendix A · Work</span>
-      <h1 class="page-title" id="page-title">Sites we’ve built, running now.</h1>
-      <p class="page-lede">Every preview below is a live site. Open any of them: the client owns the code, the accounts and the documentation behind it.</p>
+      <figure class="sys-fig">
+        <div class="sys-scroll" tabindex="0" aria-label="Architecture drawing. On small screens it scrolls sideways.">
+        <svg class="sys-diagram" viewBox="0 0 1180 548" role="img" aria-labelledby="sys-svg-title sys-svg-desc">
+          <title id="sys-svg-title">System architecture: a website, two portals and their services behind one edge</title>
+          <desc id="sys-svg-desc">Visitors, search and AI crawlers, customers and the business’s own team all reach yourdomain.com through the Cloudflare edge, which handles DNS, certificates, the firewall, bot checks and caching, and runs the apps. The apps are the website, a lead API, a customer portal and an admin portal. Leads are saved to the database first, then emailed to the team and sent to the business’s CRM through an adapter; if a hand-off fails, the team gets a chat alert. The website also feeds analytics, ads and call tracking. Below, the change pipeline: a request is drafted by AI following the site’s playbooks, checked automatically, previewed, approved by a person, and deployed to the edge with rollback.</desc>
+          <defs>
+            <marker id="sys-arrow" viewBox="0 0 10 11.55" refX="9.5" refY="5.77" markerWidth="7" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5.77 L0,11.55 Z"/></marker>
+            <pattern id="sys-lat" patternUnits="userSpaceOnUse" width="62.5" height="108.253"><path d="M0,0 L62.5,108.253 M62.5,0 L0,108.253 M0,0 H62.5 M0,54.127 H62.5"/></pattern>
+            <pattern id="sys-hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(-60)"><line x1="0" y1="0" x2="0" y2="8"/></pattern>
+          </defs>
+          <g class="sys-lattice" aria-hidden="true"><rect width="1180" height="548" fill="url(#sys-lat)"/></g>
+          <g class="sys-lanes" aria-hidden="true"><text x="20" y="16">WHO</text><path class="sys-dim" d="M20,22.5 v7 M20,26 H190 M190,22.5 v7"/><text x="255" y="16">EDGE</text><path class="sys-dim" d="M255,22.5 v7 M255,26 H455 M455,22.5 v7"/><text x="520" y="16">APPS</text><path class="sys-dim" d="M520,22.5 v7 M520,26 H740 M740,22.5 v7"/><text x="850" y="16">DATA AND SERVICES</text><path class="sys-dim" d="M850,22.5 v7 M850,26 H1160 M1160,22.5 v7"/>
+            <text x="20" y="420">CHANGE PIPELINE · AI PROPOSES, CHECKS VERIFY, A PERSON APPROVES</text>
+            <line class="sys-split" x1="20" x2="1160" y1="398" y2="398"/></g>
+          <g class="sys-wires" aria-hidden="true"><path class="wire" d="M190,68 H520" pathLength="1" data-flow data-dur="2.2" data-delay="0" marker-end="url(#sys-arrow)"/><path class="wire" d="M190,158 H340 V68 H520" pathLength="1" data-flow data-dur="2.6" data-delay="1.1" marker-end="url(#sys-arrow)"/><path class="wire" d="M190,248 H520" pathLength="1" data-flow data-dur="2.4" data-delay="0.6" marker-end="url(#sys-arrow)"/><path class="wire" d="M190,338 H520" pathLength="1" data-flow data-dur="2.5" data-delay="1.7" marker-end="url(#sys-arrow)"/><path class="wire" d="M630,96 V130" pathLength="1" data-flow data-dur="0.7" data-delay="2.2" marker-end="url(#sys-arrow)"/><path class="wire" d="M740,68 H850" pathLength="1" data-flow data-dur="1.1" data-delay="0.4" marker-end="url(#sys-arrow)"/><path class="wire" d="M740,158 H800 V138 H850" pathLength="1" data-flow data-dur="1.2" data-delay="2.9" marker-end="url(#sys-arrow)"/><path class="wire" d="M740,158 H800 V208 H850" pathLength="1" data-flow data-dur="1.3" data-delay="3.4" marker-end="url(#sys-arrow)"/><path class="wire" d="M740,158 H800 V278 H850" pathLength="1" data-flow data-dur="1.4" data-delay="3.9" marker-end="url(#sys-arrow)"/><path class="wire wire--alt" d="M740,158 H800 V348 H850" pathLength="1" data-flow data-dur="1.5" data-delay="6" marker-end="url(#sys-arrow)"/><path class="wire" d="M740,248 H800 V138 H850" pathLength="1" data-flow data-dur="1.4" data-delay="1.5" marker-end="url(#sys-arrow)"/><path class="wire" d="M740,338 H800 V138 H850" pathLength="1" data-flow data-dur="1.5" data-delay="4.6" marker-end="url(#sys-arrow)"/><path class="wire" d="M192,490 H213.6" pathLength="1" marker-end="url(#sys-arrow)"/><path class="wire" d="M385.6,490 H407.2" pathLength="1" marker-end="url(#sys-arrow)"/><path class="wire" d="M579.2,490 H600.8" pathLength="1" marker-end="url(#sys-arrow)"/><path class="wire" d="M772.8,490 H794.4" pathLength="1" marker-end="url(#sys-arrow)"/><path class="wire" d="M966.4,490 H988" pathLength="1" marker-end="url(#sys-arrow)"/><path class="wire" d="M1074,462 V414 H355 V366" pathLength="1" marker-end="url(#sys-arrow)"/><path class="wire wire--run" d="M100,490 H1074 V414 H355 V366" pathLength="1" data-flow data-dur="7" data-delay="0.8"/></g>
+          <g class="sys-packets" aria-hidden="true"></g>
+          <g class="sys-nodes" aria-hidden="true"><g class="sys-node" data-x="20" data-y="40" data-w="170" data-h="56"><path class="sys-box" d="M20,40 H190 V86 L184.23,96 H20 Z"/><text class="sys-title" x="32" y="64">Visitors</text><text class="sys-sub" x="32" y="83">yourdomain.com</text></g><g class="sys-node" data-x="20" data-y="130" data-w="170" data-h="56"><path class="sys-box" d="M20,130 H190 V176 L184.23,186 H20 Z"/><text class="sys-title" x="32" y="154">Search + AI crawlers</text><text class="sys-sub" x="32" y="173">Google, Bing, AI apps</text></g><g class="sys-node" data-x="20" data-y="220" data-w="170" data-h="56"><path class="sys-box" d="M20,220 H190 V266 L184.23,276 H20 Z"/><text class="sys-title" x="32" y="244">Customers</text><text class="sys-sub" x="32" y="263">portal.yourdomain.com</text></g><g class="sys-node" data-x="20" data-y="310" data-w="170" data-h="56"><path class="sys-box" d="M20,310 H190 V356 L184.23,366 H20 Z"/><text class="sys-title" x="32" y="334">Your team</text><text class="sys-sub" x="32" y="353">admin portal</text></g><g class="sys-node sys-node--edge" data-x="255" data-y="40" data-w="200" data-h="326"><path class="sys-box" d="M255,40 H455 V345 L442.88,366 H255 Z"/><rect class="sys-hatch" x="256" y="41" width="198" height="43" fill="url(#sys-hatch)"/><text class="sys-title" x="271" y="68">Cloudflare edge</text><line class="sys-rule" x1="255" x2="455" y1="84" y2="84"/><text class="sys-sub" x="285" y="114">DNS for yourdomain.com</text><path class="sys-mark" d="M271,106 h9 l-4.5,7.79 z"/><text class="sys-sub" x="285" y="141">TLS certificates</text><path class="sys-mark" d="M271,133 h9 l-4.5,7.79 z"/><text class="sys-sub" x="285" y="168">Firewall + bot check</text><path class="sys-mark" d="M271,160 h9 l-4.5,7.79 z"/><text class="sys-sub" x="285" y="195">Global cache</text><path class="sys-mark" d="M271,187 h9 l-4.5,7.79 z"/><text class="sys-sub" x="285" y="222">Runs the apps worldwide</text><path class="sys-mark" d="M271,214 h9 l-4.5,7.79 z"/></g><g class="sys-node" data-x="520" data-y="40" data-w="220" data-h="56"><path class="sys-box" d="M520,40 H740 V86 L734.23,96 H520 Z"/><text class="sys-title" x="532" y="64">Website</text><text class="sys-sub" x="532" y="83">server-rendered, 188 pages</text></g><g class="sys-node" data-x="520" data-y="130" data-w="220" data-h="56"><path class="sys-box" d="M520,130 H740 V176 L734.23,186 H520 Z"/><text class="sys-title" x="532" y="154">Lead API</text><text class="sys-sub" x="532" y="173">validate · save · route</text></g><g class="sys-node" data-x="520" data-y="220" data-w="220" data-h="56"><path class="sys-box" d="M520,220 H740 V266 L734.23,276 H520 Z"/><text class="sys-tag" x="730" y="238" text-anchor="end">Pilot</text><text class="sys-title" x="532" y="244">Customer portal</text><text class="sys-sub" x="532" y="263">estimates, e-sign, projects</text></g><g class="sys-node" data-x="520" data-y="310" data-w="220" data-h="56"><path class="sys-box" d="M520,310 H740 V356 L734.23,366 H520 Z"/><text class="sys-title" x="532" y="334">Admin portal</text><text class="sys-sub" x="532" y="353">leads, pages, changes</text></g><g class="sys-node" data-x="850" data-y="40" data-w="310" data-h="56"><path class="sys-box" d="M850,40 H1160 V86 L1154.23,96 H850 Z"/><text class="sys-title" x="862" y="64">Analytics · ads · call tracking</text><text class="sys-sub" x="862" y="83">tags, plus call-number swap</text></g><g class="sys-node" data-x="850" data-y="110" data-w="310" data-h="56"><path class="sys-box" d="M850,110 H1160 V156 L1154.23,166 H850 Z"/><text class="sys-title" x="862" y="134">Database</text><text class="sys-sub" x="862" y="153">leads and accounts: saved first</text></g><g class="sys-node" data-x="850" data-y="180" data-w="310" data-h="56"><path class="sys-box" d="M850,180 H1160 V226 L1154.23,236 H850 Z"/><text class="sys-title" x="862" y="204">Email</text><text class="sys-sub" x="862" y="223">every lead to the team, instantly</text></g><g class="sys-node" data-x="850" data-y="250" data-w="310" data-h="56"><path class="sys-box" d="M850,250 H1160 V296 L1154.23,306 H850 Z"/><text class="sys-title" x="862" y="274">Your CRM</text><text class="sys-sub" x="862" y="293">any CRM, through an adapter</text></g><g class="sys-node" data-x="850" data-y="320" data-w="310" data-h="56"><path class="sys-box" d="M850,320 H1160 V366 L1154.23,376 H850 Z"/><text class="sys-title" x="862" y="344">Team chat alerts</text><text class="sys-sub" x="862" y="363">if a hand-off ever fails</text></g><g class="sys-node sys-node--pipe" data-x="20" data-y="462" data-w="172" data-h="56"><path class="sys-box" d="M20,462 H192 V508 L186.23,518 H20 Z"/><text class="sys-num" x="20" y="454">01 / 06</text><text class="sys-title" x="32" y="486">Request</text><text class="sys-sub" x="32" y="505">chat, email or portal</text></g><g class="sys-node sys-node--pipe" data-x="213.6" data-y="462" data-w="172" data-h="56"><path class="sys-box" d="M213.6,462 H385.6 V508 L379.83,518 H213.6 Z"/><text class="sys-num" x="213.6" y="454">02 / 06</text><text class="sys-title" x="225.6" y="486">AI drafts it</text><text class="sys-sub" x="225.6" y="505">from the playbooks</text></g><g class="sys-node sys-node--pipe" data-x="407.2" data-y="462" data-w="172" data-h="56"><path class="sys-box" d="M407.2,462 H579.2 V508 L573.43,518 H407.2 Z"/><text class="sys-num" x="407.2" y="454">03 / 06</text><text class="sys-title" x="419.2" y="486">Automatic checks</text><text class="sys-sub" x="419.2" y="505">content, links, build</text></g><g class="sys-node sys-node--pipe" data-x="600.8" data-y="462" data-w="172" data-h="56"><path class="sys-box" d="M600.8,462 H772.8 V508 L767.03,518 H600.8 Z"/><text class="sys-num" x="600.8" y="454">04 / 06</text><text class="sys-title" x="612.8" y="486">Preview</text><text class="sys-sub" x="612.8" y="505">a private copy</text></g><g class="sys-node sys-node--pipe" data-x="794.4" data-y="462" data-w="172" data-h="56"><path class="sys-box" d="M794.4,462 H966.4 V508 L960.63,518 H794.4 Z"/><text class="sys-num" x="794.4" y="454">05 / 06</text><text class="sys-title" x="806.4" y="486">A person approves</text><text class="sys-sub" x="806.4" y="505">nothing ships alone</text></g><g class="sys-node sys-node--pipe" data-x="988" data-y="462" data-w="172" data-h="56"><path class="sys-box" d="M988,462 H1160 V508 L1154.23,518 H988 Z"/><text class="sys-num" x="988" y="454">06 / 06</text><text class="sys-title" x="1000" y="486">Deploy</text><text class="sys-sub" x="1000" y="505">edge, with rollback</text></g></g>
+        </svg>
+        </div>
+        <figcaption><span class="note">Fig. 1 · System architecture · names removed</span>The client’s domain sits behind one edge network. Every lead is saved before anything else happens, and every change to the site is drafted, checked and previewed before a person approves it.</figcaption>
+      </figure>
+      <div class="frame sys-frame">
+        <div class="frame-row flip">
+          <div class="cell"><span class="note">Before</span><h3>Rented, and out of sight.</h3><ul class="decl sys-decl"><li>A site rented on a vendor’s platform, impossible to take elsewhere.</li><li>Leads routed on the vendor’s servers, out of sight.</li><li>No bot check on forms; no local-business data for search.</li></ul></div>
+          <div class="cell"><span class="note">After</span><h3>Owned, connected, watched.</h3><ul class="decl sys-decl"><li>Code, accounts and data in the business’s own name.</li><li>Every lead saved, emailed and sent to the CRM, with an alert if a hand-off fails.</li><li>Bot checks on every form; structured data for search and AI assistants.</li><li>Changes drafted by AI from written playbooks, checked automatically, approved by a person.</li></ul></div>
+        </div>
+        <div class="frame-row even">
+          <div class="cell sys-flow">
+            <span class="note">Live</span>
+            <h3>A lead, from form to CRM</h3>
+            <ol class="sys-steps"><li><span class="sys-n">01 / 07</span><strong>Form sent</strong><span class="sys-d">from any of 188 pages</span></li><li><span class="sys-n">02 / 07</span><strong>Bot check</strong><span class="sys-d">invisible to real people</span></li><li><span class="sys-n">03 / 07</span><strong>Validated</strong><span class="sys-d">fields checked, phone normalised</span></li><li><span class="sys-n">04 / 07</span><strong>Saved first</strong><span class="sys-d">the database is the source of truth</span></li><li><span class="sys-n">05 / 07</span><strong>Team emailed</strong><span class="sys-d">with one-click call and reply</span></li><li><span class="sys-n">06 / 07</span><strong>Sent to the CRM</strong><span class="sys-d">through a swappable adapter</span></li><li><span class="sys-n">07 / 07</span><strong>Alert on failure</strong><span class="sys-d">nothing is lost quietly</span></li></ol>
+          </div>
+          <div class="cell sys-flow">
+            <span class="note">Pilot</span>
+            <h3>Customer portal</h3>
+            <ol class="sys-steps"><li><span class="sys-n">01 / 06</span><strong>Get started</strong><span class="sys-d">a short guided wizard</span></li><li><span class="sys-n">02 / 06</span><strong>Estimator</strong><span class="sys-d">renders the finished house</span></li><li><span class="sys-n">03 / 06</span><strong>Estimate</strong><span class="sys-d">reviewed by the team</span></li><li><span class="sys-n">04 / 06</span><strong>E-signature</strong><span class="sys-d">through a signing provider</span></li><li><span class="sys-n">05 / 06</span><strong>Project hub</strong><span class="sys-d">documents, messages, schedule</span></li><li><span class="sys-n">06 / 06</span><strong>Payments</strong><span class="sys-d">online, when the business is ready</span></li></ol>
+          </div>
+          <div class="cell sys-flow">
+            <span class="note">Live · AI changes in pilot</span>
+            <h3>Admin portal</h3>
+            <ol class="sys-steps"><li><span class="sys-n">01 / 06</span><strong>One sign-in</strong><span class="sys-d">for the business’s team</span></li><li><span class="sys-n">02 / 06</span><strong>Leads inbox</strong><span class="sys-d">with each lead’s CRM status</span></li><li><span class="sys-n">03 / 06</span><strong>Site map</strong><span class="sys-d">every page, published or draft</span></li><li><span class="sys-n">04 / 06</span><strong>Ask for a change</strong><span class="sys-d">AI drafts it from the playbooks</span></li><li><span class="sys-n">05 / 06</span><strong>Review the preview</strong><span class="sys-d">see it before anyone else</span></li><li><span class="sys-n">06 / 06</span><strong>Publish</strong><span class="sys-d">a person presses the button</span></li></ol>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -180,5 +253,6 @@
 <script src="guide-widget.js" defer></script>
 <script src="services.js" defer></script>
 <script src="motion-loader.js" defer data-vf-motion-suite data-motion-options="{&quot;name&quot;:&quot;Drafting&quot;,&quot;distance&quot;:12,&quot;duration&quot;:0.48,&quot;stagger&quot;:0.03,&quot;magnet&quot;:2,&quot;beam&quot;:false}"></script>
+<script src="systems.js" defer></script>
 </body>
 </html>
