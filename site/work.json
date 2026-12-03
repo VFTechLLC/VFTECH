@@ -34,28 +34,6 @@
       "host": "ggtrading.io"
     },
     {
-      "id": "daiquiri",
-      "group": "sites",
-      "featured": false,
-      "name": "Sip Society + Daiquiri Depot",
-      "kind": "New website",
-      "where": "Drinks and pickup · New Braunfels, Texas",
-      "blurb": "Two locations, one menu and online pickup ordering, on a site the owners control.",
-      "url": "https://daiquiri-depot.vercel.app/",
-      "host": "daiquiri-depot.vercel.app"
-    },
-    {
-      "id": "kevin",
-      "group": "sites",
-      "featured": false,
-      "name": "Kevin Van Flandern",
-      "kind": "Executive portfolio",
-      "where": "Founder’s site",
-      "blurb": "The founder’s own site: background, Microsoft and Azure leadership, patents and how to get in touch.",
-      "url": "https://kevinvanflandern.com/",
-      "host": "kevinvanflandern.com"
-    },
-    {
       "id": "cookiechain",
       "group": "sites",
       "featured": false,

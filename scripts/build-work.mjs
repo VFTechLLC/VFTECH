@@ -22,14 +22,6 @@ const PROJECTS = [
     where: 'Futures trading community',
     blurb: 'A trading community site with a live market ticker, published results, and member accounts on the way.',
     url: 'https://ggtrading.io/', host: 'ggtrading.io' },
-  { id: 'daiquiri', group: 'sites', name: 'Sip Society + Daiquiri Depot', kind: 'New website',
-    where: 'Drinks and pickup · New Braunfels, Texas',
-    blurb: 'Two locations, one menu and online pickup ordering, on a site the owners control.',
-    url: 'https://daiquiri-depot.vercel.app/', host: 'daiquiri-depot.vercel.app', image: 'assets/daiquiri-depot-card.jpg' },
-  { id: 'kevin', group: 'sites', name: 'Kevin Van Flandern', kind: 'Executive portfolio',
-    where: 'Founder’s site',
-    blurb: 'The founder’s own site: background, Microsoft and Azure leadership, patents and how to get in touch.',
-    url: 'https://kevinvanflandern.com/', host: 'kevinvanflandern.com' },
   { id: 'cookiechain', group: 'sites', name: 'Cookie Chain', kind: 'Blockchain community site',
     where: 'Community-run SVM Layer 1',
     blurb: 'The home of a community-operated Layer 1 blockchain: network details, tooling and community links.',
@@ -41,7 +33,7 @@ const PROJECTS = [
 ];
 
 // The scrolling strip. Order is the scroll order.
-const PARTNERS = ['alco', 'taylormade', 'ggtrading', 'daiquiri', 'montecarlo'];
+const PARTNERS = ['alco', 'taylormade', 'ggtrading', 'montecarlo'];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const img = p => p.image || `assets/work/work-${p.id}.webp`;
@@ -139,7 +131,7 @@ const main = `<main id="main" tabindex="-1">
   </section>
 </main>`;
 
-const desc = 'Live sites and games built by VFTech: Alco Products, Taylor Made Estimates, GG Trading, Sip Society + Daiquiri Depot and more. Every client owns what we built.';
+const desc = 'Live sites and games built by VFTech: Alco Products, Taylor Made Estimates, GG Trading and more. Every client owns what we built.';
 let work = readFileSync('site/about.html', 'utf8');
 work = work.replace(/<main\b[\s\S]*?<\/main>/, main)
   .replace(/<style>[\s\S]*?<\/style>/, '<style>\n/* work.html only (Appendix A). */\n.wk-head.sect-aside{position:static;margin-bottom:var(--s5)}\n</style>')

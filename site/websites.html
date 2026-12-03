@@ -151,13 +151,10 @@
     <div class="wrap sect-grid">
       <div class="sect-aside">
         <h2 id="work-title">Recent work</h2>
-        <p class="sect-lede">A live site, running now. This is the real thing, not a mock-up.</p>
+        <p class="sect-lede">Live sites, running now. The real thing, not mock-ups.</p>
       </div>
       <div>
-        <a class="work-card" href="https://daiquiri-depot.vercel.app/" target="_blank" rel="noopener">
-          <span class="work-frame" aria-hidden="true"><iframe src="https://daiquiri-depot.vercel.app/" title="Daiquiri Depot live preview" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin" scrolling="no"></iframe></span>
-          <span class="work-meta"><strong>Sip Society + Daiquiri Depot</strong><span>New Braunfels, Texas · Live website</span><span class="work-link">Visit the site ↗<span class="vh"> (opens in a new tab)</span></span></span>
-        </a>
+        <p><a class="textlink" href="work.html">See the sites we’ve built <svg viewBox="0 0 26 12" aria-hidden="true" focusable="false"><path d="M0 6h24M18.8.8 24.8 6 18.8 11.2"/></svg></a></p>
       </div>
     </div>
   </section>
@@ -427,11 +424,5 @@
 <script src="guide-widget.js" defer></script>
 <script src="services.js" defer></script>
 <script src="motion-loader.js" defer data-vf-motion-suite data-motion-options="{&quot;name&quot;:&quot;Drafting&quot;,&quot;distance&quot;:12,&quot;duration&quot;:0.48,&quot;stagger&quot;:0.03,&quot;magnet&quot;:2,&quot;beam&quot;:false}"></script>
-<script>
-/* scale the live preview: render at desktop width, shrink to the card */
-(function(){var f=document.querySelectorAll('.work-frame');if(!f.length||!window.ResizeObserver)return;
-var ro=new ResizeObserver(function(es){es.forEach(function(e){e.target.style.setProperty('--s',e.contentRect.width/1440)})});
-f.forEach(function(el){ro.observe(el)})})();
-</script>
 </body>
 </html>
