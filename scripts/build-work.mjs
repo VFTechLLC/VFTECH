@@ -10,10 +10,6 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const check = process.argv.includes('--check');
 
 const PROJECTS = [
-  { id: 'alco', group: 'sites', featured: true, name: 'Alco Products', kind: 'Platform migration',
-    where: 'Exterior remodeling · DC, Maryland and Virginia',
-    blurb: 'A family-owned remodeler since 1956, moving off a vendor-controlled platform onto a site it owns: every service and city page rebuilt, lead routing included.',
-    url: 'https://alcoproductsinc.io/', host: 'alcoproductsinc.io' },
   { id: 'taylormade', group: 'sites', featured: true, name: 'Taylor Made Estimates', kind: 'New website',
     where: 'Xactimate estimating · Restoration and insurance',
     blurb: 'A lead-generating site for a certified Xactimate estimator serving restoration contractors and insurance carriers.',
@@ -22,26 +18,14 @@ const PROJECTS = [
     where: 'Futures trading community',
     blurb: 'A trading community site with a live market ticker, published results, and member accounts on the way.',
     url: 'https://ggtrading.io/', host: 'ggtrading.io' },
-  { id: 'daiquiri', group: 'sites', name: 'Sip Society + Daiquiri Depot', kind: 'New website',
-    where: 'Drinks and pickup · New Braunfels, Texas',
-    blurb: 'Two locations, one menu and online pickup ordering, on a site the owners control.',
-    url: 'https://daiquiri-depot.vercel.app/', host: 'daiquiri-depot.vercel.app', image: 'assets/daiquiri-depot-card.jpg' },
-  { id: 'kevin', group: 'sites', name: 'Kevin Van Flandern', kind: 'Executive portfolio',
-    where: 'Founder’s site',
-    blurb: 'The founder’s own site: background, Microsoft and Azure leadership, patents and how to get in touch.',
-    url: 'https://kevinvanflandern.com/', host: 'kevinvanflandern.com' },
   { id: 'cookiechain', group: 'sites', name: 'Cookie Chain', kind: 'Blockchain community site',
     where: 'Community-run SVM Layer 1',
     blurb: 'The home of a community-operated Layer 1 blockchain: network details, tooling and community links.',
     url: 'https://cookiechain.io/', host: 'cookiechain.io' },
-  { id: 'montecarlo', group: 'games', name: 'Monte Carlo Valet', kind: 'Browser game',
-    where: '8-bit valet-stand management',
-    blurb: 'Run the valet stand at a Monte Carlo casino: careers, hotels and boss nights. Plain JavaScript and Canvas, installable and playable offline.',
-    url: 'https://www.montecarlovalet.com/', host: 'montecarlovalet.com' },
 ];
 
 // The scrolling strip. Order is the scroll order.
-const PARTNERS = ['alco', 'taylormade', 'ggtrading', 'daiquiri', 'montecarlo'];
+const PARTNERS = ['taylormade', 'ggtrading'];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const img = p => p.image || `assets/work/work-${p.id}.webp`;
@@ -139,7 +123,7 @@ const main = `<main id="main" tabindex="-1">
   </section>
 </main>`;
 
-const desc = 'Live sites and games built by VFTech: Alco Products, Taylor Made Estimates, GG Trading, Sip Society + Daiquiri Depot and more. Every client owns what we built.';
+const desc = 'Live sites built by VFTech: Taylor Made Estimates, GG Trading and more. Every client owns what we built.';
 let work = readFileSync('site/about.html', 'utf8');
 work = work.replace(/<main\b[\s\S]*?<\/main>/, main)
   .replace(/<style>[\s\S]*?<\/style>/, '<style>\n/* work.html only (Appendix A). */\n.wk-head.sect-aside{position:static;margin-bottom:var(--s5)}\n</style>')
