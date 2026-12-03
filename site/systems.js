@@ -13,9 +13,9 @@
 
   /* ---- boxes, with a stagger by column so the drawing builds left to right ---- */
   var nodes = [].slice.call(svg.querySelectorAll('.sys-node')).map(function (g) {
-    var r = g.querySelector('rect');
-    var n = { g: g, x: +r.getAttribute('x'), y: +r.getAttribute('y'), w: +r.getAttribute('width'), h: +r.getAttribute('height'), hot: false };
-    g.style.setProperty('--d', (n.y > 400 ? 1.1 + n.x / 1800 : n.x / 1400) + 's');
+    var a = function (k) { return +g.getAttribute('data-' + k); };
+    var n = { g: g, x: a('x'), y: a('y'), w: a('w'), h: a('h'), hot: false };
+    g.style.setProperty('--d', (n.y > 400 ? 1.2 + n.x / 1600 : .15 + n.x / 1300 + n.y / 4000) + 's');
     return n;
   });
 
@@ -64,7 +64,7 @@
   function start() { if (!raf && visible && !paused()) raf = requestAnimationFrame(frame); }
 
   /* ---- the three flows: one step lit at a time, earlier steps marked done ---- */
-  var flows = [].slice.call(document.querySelectorAll('.sys-flow ol')).map(function (ol, i) {
+  var flows = [].slice.call(document.querySelectorAll('.sys-steps')).map(function (ol, i) {
     return { items: [].slice.call(ol.children), at: -1 - i * 2 };   // staggered starts
   });
   var stepTimer = 0;
@@ -88,7 +88,7 @@
     if (built) return; built = true;
     if (paused()) { svg.classList.remove('is-armed'); return; }
     requestAnimationFrame(function () { svg.classList.add('is-live'); });
-    t0 = performance.now() + 1600;                                  // packets start after the wires draw
+    t0 = performance.now() + 2200;                                  // packets start after the wires draw
   }
 
   var section = svg.closest('.sys') || svg;

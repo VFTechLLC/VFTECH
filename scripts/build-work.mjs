@@ -100,10 +100,19 @@ const section = (id, title, lede, list) => list.length ? `<section class="sect" 
 
 const main = `<main id="main" tabindex="-1">
   <section class="page-head" aria-labelledby="page-title">
-    <div class="wrap">
-      <span class="note">Appendix A · Work</span>
-      <h1 class="page-title" id="page-title">Systems and sites we’ve built, running now.</h1>
-      <p class="page-lede">How the pieces connect, then the live sites themselves. In every case the client owns the code, the accounts and the documentation behind it.</p>
+    <div class="wrap page-head-grid">
+      <div>
+        <span class="note">Appendix A · Work</span>
+        <h1 class="page-title" id="page-title">Systems and sites we’ve built, running now.</h1>
+        <p class="page-lede">How the pieces connect, then the live sites themselves. In every case the client owns the code, the accounts and the documentation behind it.</p>
+      </div>
+      <nav class="toc" aria-label="On this page">
+        <span class="note">On this sheet</span>
+        <ul>
+          <li><a href="#systems">Systems we’ve connected</a></li>
+          <li><a href="#sites">Websites</a></li>
+        </ul>
+      </nav>
     </div>
   </section>
 
