@@ -161,7 +161,7 @@ export const systemsSection = `<section class="sect sys" id="systems" aria-label
     <div class="wrap sect-grid">
       <div class="sect-aside">
         <h2 id="systems-title">Systems we’ve connected</h2>
-        <p class="sect-lede">One recent engagement: a regional remodeling company moved off a vendor’s platform onto systems it owns, rebuilt in under 30 days. The name is removed; the architecture is real.</p>
+        <p class="sect-lede">How we build end to end: one recent engagement, a remodeling company moved off a vendor’s platform onto systems it owns, rebuilt in under 30 days. This is the real architecture, drawn without client details.</p>
       </div>
       <div>
         <dl class="ledger sys-stats">
@@ -174,7 +174,7 @@ export const systemsSection = `<section class="sect sys" id="systems" aria-label
         <div class="sys-scroll" tabindex="0" aria-label="Architecture drawing. On small screens it scrolls sideways.">
         ${svg}
         </div>
-        <figcaption><span class="note">Fig. 1 · System architecture · names removed</span>The client’s domain sits behind one edge network. Every lead is saved before anything else happens, and every change to the site is drafted, checked and previewed before a person approves it.</figcaption>
+        <figcaption><span class="note">Fig. 1 · System architecture, end to end</span>The client’s domain sits behind one edge network. Every lead is saved before anything else happens, and every change to the site is drafted, checked and previewed before a person approves it.</figcaption>
       </figure>
       <div class="frame sys-frame">
         <div class="frame-row flip">

@@ -11,6 +11,10 @@ import { systemsSection } from './systems-diagram.mjs';
 const check = process.argv.includes('--check');
 
 const PROJECTS = [
+  { id: 'alco', group: 'sites', featured: true, name: 'Alco Products', kind: 'End-to-end platform',
+    where: 'Exterior remodeling · DC, Maryland and Virginia',
+    blurb: 'A family-owned remodeler since 1956, moved off a vendor-controlled platform onto systems it owns: all 188 pages rebuilt, every lead saved and routed to its CRM, an admin portal for the team and a customer portal in pilot. Live in under 30 days.',
+    url: 'https://www.alcoproductsinc.com/', host: 'alcoproductsinc.com' },
   { id: 'taylormade', group: 'sites', featured: true, name: 'Taylor Made Estimates', kind: 'New website',
     where: 'Xactimate estimating · Restoration and insurance',
     blurb: 'A lead-generating site for a certified Xactimate estimator serving restoration contractors and insurance carriers.',
@@ -26,7 +30,7 @@ const PROJECTS = [
 ];
 
 // The scrolling strip. Order is the scroll order.
-const PARTNERS = ['taylormade', 'ggtrading'];
+const PARTNERS = ['alco', 'taylormade', 'ggtrading'];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const img = p => p.image || `assets/work/work-${p.id}.webp`;
@@ -136,7 +140,7 @@ const main = `<main id="main" tabindex="-1">
   </section>
 </main>`;
 
-const desc = 'Systems and live sites built by VFTech: an anonymised architecture of a full platform migration, plus Taylor Made Estimates, GG Trading and more. Every client owns what we built.';
+const desc = 'Systems and live sites built by VFTech: an anonymised architecture of a full platform migration, plus Alco Products, Taylor Made Estimates, GG Trading and more. Every client owns what we built.';
 let work = readFileSync('site/about.html', 'utf8');
 work = work.replace(/<main\b[\s\S]*?<\/main>/, main)
   .replace(/<style>[\s\S]*?<\/style>/, '<style>\n/* work.html only (Appendix A). */\n.wk-head.sect-aside{position:static;margin-bottom:var(--s5)}\n</style>')
