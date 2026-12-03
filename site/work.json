@@ -1,6 +1,17 @@
 {
   "projects": [
     {
+      "id": "alco",
+      "group": "sites",
+      "featured": true,
+      "name": "Alco Products",
+      "kind": "End-to-end platform",
+      "where": "Exterior remodeling · DC, Maryland and Virginia",
+      "blurb": "A family-owned remodeler since 1956, moved off a vendor-controlled platform onto systems it owns: all 188 pages rebuilt, every lead saved and routed to its CRM, an admin portal for the team and a customer portal in pilot. Live in under 30 days.",
+      "url": "https://www.alcoproductsinc.com/",
+      "host": "alcoproductsinc.com"
+    },
+    {
       "id": "taylormade",
       "group": "sites",
       "featured": true,
