@@ -37,6 +37,8 @@ try{
    await page.waitForTimeout(150);assert.equal(await page.evaluate(()=>VFTechMotion.diagnostics().lenisFrames),idle.lenisFrames,'Idle Lenis work');
    await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await page.waitForTimeout(800);
    assert.equal(await page.locator('[data-vf-reveal="pending"]').count(),0,'Content stayed hidden after a scroll jump');
+   // Design 1 has had no pause control since 12 Oct (e312c05); the other designs keep it.
+   if(await page.locator('.foot-meta .motion-btn').count()){
    try { await page.locator('.foot-meta .motion-btn').first().click({timeout:5000}); }
    catch(error) {
     console.log('Pause control',n,width,height,await page.locator('.foot-meta .motion-btn').first().boundingBox());
@@ -50,6 +52,7 @@ try{
     console.log('Pause control',n,width,height,await page.locator('.foot-meta .motion-btn').first().boundingBox());
     await page.screenshot({path:`checks-out/motion-pause-failure-${n}-${width}.png`});throw error;
    }await page.waitForFunction(()=>VFTechMotion.diagnostics().enabled);
+   }
    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>scrollY<2);
    try { await page.locator('.vfs-subnav a[href="features.html#prices"]').click({timeout:5000}); }
    catch(error) {
@@ -73,17 +76,18 @@ try{
     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>scrollY<2);await page.screenshot({path:'checks-out/motion-signal-features.png'});
    }
    if(!touch){
-    await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>!VFTechMotion.diagnostics().enabled);
-    assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('lenis')),false);
-    await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForFunction(()=>VFTechMotion.diagnostics().enabled);
+    // Since 12 Oct (fa72a1a) motion keeps playing under a reduced-motion setting; the footer pause control is the off switch.
+    await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(()=>VFTechMotion.diagnostics().enabled),true,'Reduced-motion setting stopped the animation');
+    await page.emulateMedia({reducedMotion:'no-preference'});
    }
    assert.deepEqual(errors,[]);await context.close();views++;
   }
-  const context=await make({viewport:{width:1440,height:900},reducedMotion:'reduce'}),page=await context.newPage(),requests=[];
-  page.on('request',r=>requests.push(r.url()));await page.goto(url);
-  await page.waitForFunction(()=>document.documentElement.dataset.vfMotionState==='reduced');
-  assert.ok(!requests.some(url=>url.includes('/assets/motion-suite.js')),'Reduced motion unnecessarily loaded the animation bundle');
-  assert.equal(await page.locator('[data-vf-reveal="pending"]').count(),0);
+  const context=await make({viewport:{width:1440,height:900},reducedMotion:'reduce'}),page=await context.newPage();
+  await page.goto(url);
+  // With reduced motion set, design 1 plays (12 Oct, fa72a1a) and designs 2-10 start paused (their site.js). A paused page must show all content at once; a playing one reveals on scroll (checked above).
+  await page.waitForFunction(()=>['active','paused'].includes(document.documentElement.dataset.vfMotionState));
+  if(await page.evaluate(()=>document.documentElement.dataset.vfMotionState==='paused'))assert.equal(await page.locator('[data-vf-reveal="pending"]').count(),0,'Paused page kept content hidden');
   await page.keyboard.press('Tab');await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement.id),'main','Skip link focus');
   await context.close();views++;console.log('Motion OK · design '+n+' · desktop, narrow mobile, landscape, reduced motion and keyboard');
  }
@@ -92,9 +96,9 @@ try{
   if(mode==='failed-bundle')await page.route('**/assets/motion-suite.js*',route=>route.abort());
   if(mode==='data-saver')await context.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:Object.assign(new EventTarget(),{saveData:true}),configurable:true}));
   await page.goto(origin+base+'features.html');
-  if(mode!=='no-js')await page.waitForFunction(expected=>document.documentElement.dataset.vfMotionState===expected,mode==='failed-bundle'?'unavailable':'data-saver');
-  assert.equal(await page.locator('[data-vf-reveal="pending"]').count(),0);
-  assert.equal(await page.locator('.vfs-intro h1').evaluate(el=>getComputedStyle(el).opacity),'1');
+  if(mode!=='no-js')await page.waitForFunction(expected=>document.documentElement.dataset.vfMotionState===expected,mode==='failed-bundle'?'unavailable':'active'); // data saver no longer turns motion off (12 Oct, fa72a1a)
+  if(mode!=='data-saver')assert.equal(await page.locator('[data-vf-reveal="pending"]').count(),0); // with data saver motion plays, so lower sections reveal on scroll
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('.vfs-intro h1')).opacity==='1');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await context.close();views++;console.log('Content fallback OK · '+mode);
  }
