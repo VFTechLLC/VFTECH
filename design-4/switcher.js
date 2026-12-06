@@ -6,10 +6,10 @@
   if (!old || old.classList.contains('ds-popup')) return;
   var root = document.documentElement;
   var theme = old.querySelector('.ds-theme');
-  var cmp = old.querySelector('.ds-compare');
-  var ROOT = cmp ? cmp.getAttribute('href').replace(/compare\.html$/, '') : '';
+  // Design 1 lives at the site root (since 18 Oct) and every other design in design-N/, so the position comes from the URL.
   var m = location.pathname.match(/\/design-(\d+)\//);
-  var HERE = m ? parseInt(m[1], 10) : 3;
+  var HERE = m ? parseInt(m[1], 10) : 1;
+  var ROOT = m ? '../' : '';
   var file = root.getAttribute('data-page') || location.pathname.split('/').pop();
   if (!/^[\w-]+\.html$/.test(file)) file = 'index.html';
   var page = file === 'index.html' ? '' : file;
@@ -33,7 +33,7 @@
   var byN = {};
   GROUPS.forEach(function (g) { g[1].forEach(function (d) { byN[d[0]] = d; }); });
   function href(n) {
-    if (n === 3) return (ROOT || './') + page;
+    if (n === 1) return (ROOT || './') + page;
     return ROOT + 'design-' + n + '/' + (page || 'index.html');
   }
 
@@ -55,7 +55,7 @@
     });
     html += '</ul>';
   });
-  html += '<a class="ds-all" href="' + ROOT + 'compare.html">Compare all side by side <i aria-hidden="true">↗</i></a></div>';
+  html += '<a class="ds-all" href="' + ROOT + 'design-3/compare.html">Compare all side by side <i aria-hidden="true">↗</i></a></div>';
   bar.innerHTML = html;
   if (theme) bar.appendChild(theme);
   old.parentNode.replaceChild(bar, old);

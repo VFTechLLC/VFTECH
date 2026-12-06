@@ -58,6 +58,9 @@ try{
     assert.equal(await page.evaluate(()=>VFTechMotion.diagnostics().lenis),false,'Touch scrolling was replaced');
     await page.waitForFunction(()=>!document.querySelector('.vf-card-active'),{},{timeout:4000});
    }else await page.mouse.move(2,2);
+   // Design 1 has had no design menu or pause control since 12 Oct (e312c05); the other designs keep both.
+   const hasMenu=await page.locator('.ds-trigger').count()>0;
+   if(hasMenu){
    // The replay action is available on the design itself, and visibly restarts its intro.
    await page.locator('.ds-trigger').click();
    await page.evaluate(()=>window.__vfHomeMinOpacity=1);
@@ -67,6 +70,7 @@ try{
    assert.ok(await page.evaluate(()=>scrollY<2),'Replay did not return to the heading');
    assert.equal(await page.locator('.ds-trigger').getAttribute('aria-expanded'),'false');
    assert.equal(await page.evaluate(()=>document.activeElement.id),'main');
+   }
    if(n===7&&!touch){
     await page.selectOption('#ld-filter','Review');
     assert.match(await page.locator('#ld-result-count').textContent(),/2 of 6/);
@@ -77,6 +81,7 @@ try{
     await page.locator('[data-add-task]').first().click();await page.waitForFunction(()=>Boolean(document.querySelector('dialog[open]')));
     await page.keyboard.press('Escape');
    }
+   if(hasMenu){
    // Pause from the existing control, then resume/replay from the design menu.
    await page.locator('.motion-btn,[data-motion-control]').first().click();
    await page.waitForFunction(()=>!VFTechMotion.diagnostics().enabled);
@@ -84,6 +89,7 @@ try{
    await page.locator('.ds-trigger').click();
    await page.locator('.ds-motion-replay').click();
    await page.waitForFunction(()=>VFTechMotion.diagnostics().enabled);await settled(page);
+   }
    assert.deepEqual(errors,[]);
    if(width===1440)await page.screenshot({path:'checks-out/home-motion-'+n+'.png'});
    await context.close();views++;
@@ -93,9 +99,11 @@ try{
   await page.waitForFunction(()=>document.documentElement.dataset.vfMotionState==='reduced');
   assert.equal(await page.locator('main h1').evaluate(el=>getComputedStyle(el).opacity),'1');
   assert.ok(!requests.some(url=>url.includes('/assets/motion-suite.js')),'Reduced motion loaded the animation bundle');
+  if(await page.locator('.ds-trigger').count()){
   await page.locator('.ds-trigger').click();
   assert.equal(await page.locator('.ds-motion-replay').isDisabled(),true);
   assert.match(await page.locator('.ds-motion-replay').textContent(),/Reduced motion/);
+  }
   await context.close();views++;
   console.log('Homepage motion OK · design '+n+' · desktop, phone, tablet, replay, pause and reduced motion');
  }

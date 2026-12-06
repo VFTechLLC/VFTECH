@@ -37,6 +37,8 @@ try{
    await page.waitForTimeout(150);assert.equal(await page.evaluate(()=>VFTechMotion.diagnostics().lenisFrames),idle.lenisFrames,'Idle Lenis work');
    await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await page.waitForTimeout(800);
    assert.equal(await page.locator('[data-vf-reveal="pending"]').count(),0,'Content stayed hidden after a scroll jump');
+   // Design 1 has had no pause control since 12 Oct (e312c05); the other designs keep it.
+   if(await page.locator('.foot-meta .motion-btn').count()){
    try { await page.locator('.foot-meta .motion-btn').first().click({timeout:5000}); }
    catch(error) {
     console.log('Pause control',n,width,height,await page.locator('.foot-meta .motion-btn').first().boundingBox());
@@ -50,6 +52,7 @@ try{
     console.log('Pause control',n,width,height,await page.locator('.foot-meta .motion-btn').first().boundingBox());
     await page.screenshot({path:`checks-out/motion-pause-failure-${n}-${width}.png`});throw error;
    }await page.waitForFunction(()=>VFTechMotion.diagnostics().enabled);
+   }
    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>scrollY<2);
    try { await page.locator('.vfs-subnav a[href="features.html#prices"]').click({timeout:5000}); }
    catch(error) {

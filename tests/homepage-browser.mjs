@@ -90,11 +90,14 @@ try{
     for(const [width,height] of views)await check('design '+design+' @'+width+'×'+height,
       {viewport:{width,height},hasTouch:width<1101},async page=>{
         await ready(page,url);await fits(page);
-        await page.locator('.ds-trigger').click();await inside(page,'.ds-menu');
-        if(width===320&&height===568)await accessible(page);
-        // Keyboard departure closes the disclosure rather than leaving it over content.
-        await page.locator('.vfg-launch').focus();
-        assert.equal(await page.locator('.ds-menu').isVisible(),false);
+        // Design 1 has had no design menu since 12 Oct (e312c05); design 3 keeps it.
+        if(await page.locator('.ds-trigger').count()){
+          await page.locator('.ds-trigger').click();await inside(page,'.ds-menu');
+          if(width===320&&height===568)await accessible(page);
+          // Keyboard departure closes the disclosure rather than leaving it over content.
+          await page.locator('.vfg-launch').focus();
+          assert.equal(await page.locator('.ds-menu').isVisible(),false);
+        }
         await page.locator('.vfg-launch').click();
         await inside(page,'.vfg-close','.vfg-panel');
         await inside(page,'.vfg-form input','.vfg-panel');
