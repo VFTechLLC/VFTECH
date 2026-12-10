@@ -51,7 +51,7 @@ npm run backend:dev
    Replace the all-zero `database_id` in `backend/wrangler.jsonc` with the returned
    ID. Set `SITE_URL` to the HTTPS origin without a path; `TURNSTILE_HOSTNAME` to
    its hostname; `TURNSTILE_SITE_KEY` to the public key; `EMAIL_FROM` to the
-   verified sender; and `CONTACT_TO` to the business inbox.
+   verified sender; and `CONTACT_TO` to the business inbox. Optional: `CONTACT_AUTOREPLY=on` sends the sender a fixed-wording confirmation (replies go to `CONTACT_REPLY_TO`, with the `BOOKING_URL` link).
 3. Add these secrets using the prompts:
 
    ```sh

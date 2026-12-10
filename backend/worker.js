@@ -43,7 +43,20 @@ async function contact(request,env,input){
   if(claim.meta.changes!==1)throw new HTTPError(409,'This request is already processing.');
   // Priority flagging (spec phase 4): the plan on file for this email, and whether the sender was signed in as it.
   const onFile=await planOnFile(request,env,data.email);
-  try{const selected=[...catalog.builds,...catalog.plans].find(p=>p.id===data.planId);await send(env,{to:env.CONTACT_TO.split(",").map(s=>s.trim()).filter(Boolean),reply_to:data.email,subject:`${onFile.tier==='priority'?'[Priority] ':''}VFTech project request ${id}`,text:[`Request: ${id}`,`Name: ${data.name}`,`Email: ${data.email}`,`Plan on file: ${onFile.label}`,`Business: ${data.business||'—'}`,`Phone: ${data.phone||'—'}`,`Topics: ${data.topics.join(', ')||'Not selected'}`,`Plan: ${selected?`${selected.name} (${selected.price})`:'Not selected'}`,`Availability: ${data.times||'—'}`,'',data.message].join('\n')},`contact-${id}`);await env.DB.prepare("UPDATE contact_requests SET status='sent' WHERE id=?").bind(id).run();return json({accepted:true,requestId:id},201);}catch(error){await env.DB.prepare("UPDATE contact_requests SET status='failed' WHERE id=?").bind(id).run();throw error;}
+  try{const selected=[...catalog.builds,...catalog.plans].find(p=>p.id===data.planId);await send(env,{to:env.CONTACT_TO.split(",").map(s=>s.trim()).filter(Boolean),reply_to:data.email,subject:`${onFile.tier==='priority'?'[Priority] ':''}VFTech project request ${id}`,text:[`Request: ${id}`,`Name: ${data.name}`,`Email: ${data.email}`,`Plan on file: ${onFile.label}`,`Business: ${data.business||'—'}`,`Phone: ${data.phone||'—'}`,`Topics: ${data.topics.join(', ')||'Not selected'}`,`Plan: ${selected?`${selected.name} (${selected.price})`:'Not selected'}`,`Availability: ${data.times||'—'}`,'',data.message].join('\n')},`contact-${id}`);await env.DB.prepare("UPDATE contact_requests SET status='sent' WHERE id=?").bind(id).run();await acknowledge(env,data.email,id);return json({accepted:true,requestId:id},201);}catch(error){await env.DB.prepare("UPDATE contact_requests SET status='failed' WHERE id=?").bind(id).run();throw error;}
+}
+// Confirmation to the sender (CONTACT_AUTOREPLY=on). Fixed wording only: nothing the visitor typed is echoed back,
+// so the form cannot be used to send someone else's text to a stranger from our domain. Sent only after the request
+// itself reached the team; a failure here never fails the request. Auto-Submitted stops vacation-responder loops.
+async function acknowledge(env,to,id){
+  if(env.CONTACT_AUTOREPLY!=='on')return;
+  const site=origin(env),booking=env.BOOKING_URL;
+  const replyTo=(env.CONTACT_REPLY_TO||env.CONTACT_TO).split(',').map(s=>s.trim()).filter(Boolean);
+  const text=['Thanks for getting in touch with VFTech.','','Your request reached Kevin Van Flandern, who reads every request personally and will reply by email.',
+    ...(booking?['','Prefer to talk sooner? Pick a time for the free 30-minute conversation:',booking]:[]),
+    '','To add anything, reply to this email.','','VFTech',site,'',
+    'You received this because this address was entered in the contact form at '+site.replace(/^https?:\/\//,'')+'. If that wasn\u2019t you, ignore this message; nothing else will be sent.'].join('\n');
+  try{await send(env,{to:[to],reply_to:replyTo,subject:'We received your request - VFTech',text,headers:{'Auto-Submitted':'auto-replied'}},`contact-ack-${id}`);}catch{}
 }
 async function planOnFile(request,env,address){
   try{const owner=await env.DB.prepare('SELECT id FROM customers WHERE email=?').bind(address).first();if(!owner)return {tier:null,label:'No account'};
