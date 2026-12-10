@@ -116,6 +116,7 @@ The Worker also runs a nightly cleanup at 03:17 UTC (expired codes, sessions, ra
 | Form and account logic | `backend/worker.js`, deployed with `npx wrangler deploy --config backend/wrangler.jsonc` |
 | Settings and secrets | Cloudflare → Workers → `vftech-client-services` → Settings → Variables and secrets |
 | Who gets contact emails | Worker variable `CONTACT_TO` (comma-separated) |
+| Confirmation email to the sender | `CONTACT_AUTOREPLY` (`on` to send), `CONTACT_REPLY_TO` (where their replies go; defaults to `CONTACT_TO`), `BOOKING_URL` (Calendly link in the email). Fixed wording; nothing the visitor typed is echoed back |
 | DNS | Cloudflare, account Admin@vftech.io, zone `vftech.io` (registrar still IONOS) |
 | Sending email | Resend team `vftech`, domain vftech.io verified |
 | Google sign-in | Google Cloud project `VF Tech` → Google Auth Platform → Clients |
