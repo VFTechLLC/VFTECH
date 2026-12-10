@@ -29,7 +29,7 @@ All in `styles.css`:
 
 ## Before launch
 
-- **Contact details**: email is `kevinvf@vftech.io`; the phone `(000) 000-0000` is still a placeholder. Both appear on every page (in the footer) and three times in `contact.html`.
+- **Contact details**: email is `kevinvf@vftech.io`, wrapped in `<!--email_off-->` so Cloudflare's email obfuscation leaves it readable. No phone number is listed yet; add one to the footer and `contact.html` when there is a real number.
 - **Booking form**: connect it to delivery. Today it composes the request and offers to copy it, and says plainly that nothing has been sent. The form handler is in `site.js` (`#book-form`).
 - **Wordmark**: the lockup uses the TT Norms Pro version of the wordmark, built from an evaluation-only trial font. Buy a TypeType license before publishing, or switch to the Montserrat lockup in `/logo`.
 - **Copy to confirm**:

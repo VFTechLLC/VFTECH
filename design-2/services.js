@@ -131,7 +131,7 @@
         var fingerprint=JSON.stringify(payload);if(lastBody&&lastBody!==fingerprint)key=crypto.randomUUID();lastBody=fingerprint;payload.idempotencyKey=key;payload.turnstileToken=captcha.get();submit.disabled=true;status.textContent='Sending your request…';
         try{var result=await call('contact',payload);status.textContent='Thanks, your request was sent. We will reply by email soon.';contact.reset();selection.value=selected?selected.id:'';key=crypto.randomUUID();lastBody='';document.getElementById('form-out').hidden=true;}catch(error){status.textContent=error.message||'The request could not be sent. Please try again.';}finally{captcha.reset();}
       },true);
-    }else{hint.textContent='Email delivery is not enabled. This form prepares a request for you to copy; nothing is sent.';var output=document.querySelector('#form-out>p');if(output)output.textContent='Nothing has been sent. Copy this request for your records. A business inbox still needs to be configured.';}
+    }else{submit.firstChild.textContent='Prepare my request ';hint.textContent='Email delivery is not enabled. This form prepares a request for you to copy; nothing is sent.';var output=document.querySelector('#form-out>p');if(output)output.textContent='Nothing has been sent. Copy this request for your records. A business inbox still needs to be configured.';}
   }
   if(signin&&api&&settings.accountsEnabled&&settings.turnstileSiteKey){
     var accountStatus=document.getElementById('vf-service-status'),codeForm=document.getElementById('vf-code-form'),home=document.getElementById('vf-account-home'),signSubmit=signin.querySelector('button[type=submit]'),state={email:'',challengeId:'',csrf:''};
